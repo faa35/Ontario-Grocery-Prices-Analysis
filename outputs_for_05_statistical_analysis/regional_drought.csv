@@ -1,0 +1,31 @@
+category,drought series,r,p_value
+Overall basket,US average,-0.11192195275418919,0.033765715544500315
+Overall basket,Meat and poultry region,-0.08821044595120733,0.09469920406940292
+Overall basket,Dairy and eggs region,-0.11256291484625422,0.032753381063942225
+Overall basket,Grains and pantry region,0.09041337045994334,0.08670940414160057
+Overall basket,Fruit and vegetables region,-0.3251835786993358,2.5974258463059227e-10
+Meat and poultry,US average,-0.06639582562420716,0.20883395982447878
+Meat and poultry,own region (predicted),-0.10494843546823489,0.0466097243324057
+Meat and poultry,Dairy and eggs region,-0.1626922673162254,0.001956279937166854
+Meat and poultry,Grains and pantry region,-0.0027911712924467667,0.9579114394372963
+Meat and poultry,Fruit and vegetables region,-0.298194192468689,7.929436718237605e-09
+Dairy and eggs,US average,-0.10819837403149887,0.04018839338490454
+Dairy and eggs,own region (predicted),-0.10353943027958289,0.04964976303720363
+Dairy and eggs,Meat and poultry region,-0.2051829735128929,8.805999561022074e-05
+Dairy and eggs,Grains and pantry region,-0.0984616629580494,0.06201078766753641
+Dairy and eggs,Fruit and vegetables region,-0.07088582514114279,0.17960405855404485
+Grains and pantry,US average,-0.08664690336755856,0.10071853279372237
+Grains and pantry,own region (predicted),0.08333464331449635,0.1144711430147003
+Grains and pantry,Meat and poultry region,-0.059980927669223714,0.25632402153116146
+Grains and pantry,Dairy and eggs region,-0.157352330779707,0.0027549116311487106
+Grains and pantry,Fruit and vegetables region,-0.28187579373862093,5.318390638640187e-08
+Fruit and vegetables,US average,-0.19820902126090895,0.00015352654101612385
+Fruit and vegetables,own region (predicted),-0.21395508098883628,4.260369173858639e-05
+Fruit and vegetables,Meat and poultry region,-0.09813029458570639,0.06289863091733641
+Fruit and vegetables,Dairy and eggs region,-0.03792338195115642,0.4731882496438333
+Fruit and vegetables,Grains and pantry region,0.04242663560490903,0.42223449604797814
+Seafood,US average,0.15544665628051604,0.0031051605882435516
+Seafood,Meat and poultry region,0.04401714516279036,0.4050332793277648
+Seafood,Dairy and eggs region,0.1470244387165347,0.005188435287441239
+Seafood,Grains and pantry region,0.0648640410937979,0.21955143458497764
+Seafood,Fruit and vegetables region,0.019131278446985804,0.7175304911765917

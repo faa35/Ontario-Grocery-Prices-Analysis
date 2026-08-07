@@ -1,0 +1,13 @@
+feature_set,category,best model,train_r2,valid_r2,gap,beat the mean on validation
+External only,Overall basket,PCA(5) + Linear,0.27732098335333133,0.3317739248003484,-0.05445294144701707,True
+External only,Meat and poultry,Random forest (d=5),0.8947555783121044,0.133732812722974,0.7610227655891304,True
+External only,Dairy and eggs,Neural net,0.9946719164831306,-0.007784330849306631,1.0024562473324372,False
+External only,Grains and pantry,PCA(5) + Linear,0.23848578422735867,0.12120663719014801,0.11727914703721065,True
+External only,Fruit and vegetables,PCA(10) + Linear,0.25599810697915626,0.35794765516208893,-0.10194954818293267,True
+External only,Seafood,Gradient boosting (d=2),0.9420739118613779,0.029345164134554236,0.9127287477268237,True
+External + own history,Overall basket,PCA(5) + Linear,0.3103553256916839,0.4176128692769958,-0.10725754358531192,True
+External + own history,Meat and poultry,Linear,0.7739612824768736,0.2635520895099027,0.5104091929669708,True
+External + own history,Dairy and eggs,Neural net,0.9971737412705448,0.06118923797324649,0.9359845032972983,True
+External + own history,Grains and pantry,Decision tree (d=5),0.8320252348051628,0.39849681114839197,0.4335284236567708,True
+External + own history,Fruit and vegetables,PCA(10) + Linear,0.32915436246593055,0.34023054336420244,-0.011076180898271892,True
+External + own history,Seafood,kNN (k=20),0.6272089473328157,0.058887054839495634,0.5683218924933201,True

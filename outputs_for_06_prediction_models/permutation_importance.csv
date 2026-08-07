@@ -1,0 +1,95 @@
+category,variable,importance
+Overall basket,cadusd_yoy,0.008623588266056484
+Overall basket,cold_days_anom,2.1364224466776283e-05
+Overall basket,cpi_core_yoy,-0.006947475249139893
+Overall basket,cpi_energy_yoy,0.07210369255349383
+Overall basket,epu_log,0.02246257247043168
+Overall basket,fuel_diesel_yoy,0.07980987421359013
+Overall basket,fuel_regular_yoy,0.05423806272472107
+Overall basket,gpr_log,0.0009478125516620825
+Overall basket,gprc_can_log,-0.009106985003815326
+Overall basket,hot_days_anom,-0.004203102653363433
+Overall basket,mei,0.045561962568488434
+Overall basket,own_inflation,0.07769783223510074
+Overall basket,pdsi_us,-0.0019724490488148396
+Overall basket,precip_anom,-0.0007555106827478843
+Overall basket,t2m_anom,-0.001903667248094365
+Meat and poultry,cadusd_yoy,0.1527714923284425
+Meat and poultry,cold_days_anom,-0.008493075172792505
+Meat and poultry,cpi_core_yoy,0.08816937873784611
+Meat and poultry,cpi_energy_yoy,0.9725167032811789
+Meat and poultry,epu_log,0.038907260285335366
+Meat and poultry,fuel_diesel_yoy,0.26706871738315463
+Meat and poultry,fuel_regular_yoy,0.31024492936611964
+Meat and poultry,gpr_log,-0.005272265790919735
+Meat and poultry,gprc_can_log,-0.022331929614308535
+Meat and poultry,hot_days_anom,-0.005455758022625723
+Meat and poultry,mei,0.0842057438635211
+Meat and poultry,own_inflation,0.7069565605825039
+Meat and poultry,pdsi_meat_poultry,-0.011825475956721839
+Meat and poultry,pdsi_us,0.03974911631394293
+Meat and poultry,precip_anom,0.04353485871521286
+Meat and poultry,t2m_anom,0.011581400376531575
+Dairy and eggs,cadusd_yoy,-0.004516809822826184
+Dairy and eggs,cold_days_anom,-0.004505268426774714
+Dairy and eggs,cpi_core_yoy,-0.005644628163262047
+Dairy and eggs,cpi_energy_yoy,0.03926455588722942
+Dairy and eggs,epu_log,-0.003463395155460132
+Dairy and eggs,fuel_diesel_yoy,0.016265841309351072
+Dairy and eggs,fuel_regular_yoy,0.03212194410762426
+Dairy and eggs,gpr_log,-0.019301598531695923
+Dairy and eggs,gprc_can_log,0.00977559558954165
+Dairy and eggs,hot_days_anom,0.005843814006677653
+Dairy and eggs,mei,-0.004890607991871621
+Dairy and eggs,own_inflation,0.23245560859240116
+Dairy and eggs,pdsi_dairy_eggs,0.007076524741527725
+Dairy and eggs,pdsi_us,0.044906612827753226
+Dairy and eggs,precip_anom,0.009298834291041428
+Dairy and eggs,t2m_anom,-0.004260142841793006
+Grains and pantry,cadusd_yoy,0.027316161894324207
+Grains and pantry,cold_days_anom,0.0
+Grains and pantry,cpi_core_yoy,-0.0023779500379819277
+Grains and pantry,cpi_energy_yoy,0.0023500056467167757
+Grains and pantry,epu_log,0.0
+Grains and pantry,fuel_diesel_yoy,0.03266063418730319
+Grains and pantry,fuel_regular_yoy,0.012316152850078484
+Grains and pantry,gpr_log,0.0
+Grains and pantry,gprc_can_log,0.017274100986131455
+Grains and pantry,hot_days_anom,0.0
+Grains and pantry,mei,0.2998897562760035
+Grains and pantry,own_inflation,0.32084463124606105
+Grains and pantry,pdsi_grains_pantry,0.0006498866068324134
+Grains and pantry,pdsi_us,0.0
+Grains and pantry,precip_anom,0.004227606078429498
+Grains and pantry,t2m_anom,0.014447964478395182
+Fruit and vegetables,cadusd_yoy,0.06346382599149977
+Fruit and vegetables,cold_days_anom,-0.000819720631154275
+Fruit and vegetables,cpi_core_yoy,-0.05745325276352409
+Fruit and vegetables,cpi_energy_yoy,0.08419828553614489
+Fruit and vegetables,epu_log,0.024476604903686246
+Fruit and vegetables,fuel_diesel_yoy,0.17596173669439055
+Fruit and vegetables,fuel_regular_yoy,0.0812571289211654
+Fruit and vegetables,gpr_log,-0.003310984766242305
+Fruit and vegetables,gprc_can_log,-0.010314392449150236
+Fruit and vegetables,hot_days_anom,6.149189687318184e-05
+Fruit and vegetables,mei,-0.04696831057327071
+Fruit and vegetables,own_inflation,0.022051624532198402
+Fruit and vegetables,pdsi_fruit_veg,0.10099933872017547
+Fruit and vegetables,pdsi_us,0.015067220169638618
+Fruit and vegetables,precip_anom,-0.006424117684124098
+Fruit and vegetables,t2m_anom,-0.013157819569884746
+Seafood,cadusd_yoy,-0.019004512608288504
+Seafood,cold_days_anom,-0.005288946650854198
+Seafood,cpi_core_yoy,-0.0483156563745315
+Seafood,cpi_energy_yoy,-0.027037658529623334
+Seafood,epu_log,-0.004199136251639035
+Seafood,fuel_diesel_yoy,-0.039576931343148714
+Seafood,fuel_regular_yoy,-0.03168256673157405
+Seafood,gpr_log,-0.010157938509656333
+Seafood,gprc_can_log,-0.055722950601769544
+Seafood,hot_days_anom,0.00018372131038806288
+Seafood,mei,-0.035482450637065246
+Seafood,own_inflation,0.07734141001377352
+Seafood,pdsi_us,-0.014248225751322275
+Seafood,precip_anom,-0.044350197439903954
+Seafood,t2m_anom,-0.03838106128161888

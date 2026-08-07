@@ -1,0 +1,59 @@
+=== Overall basket ===
+ Multiple Comparison of Means - Tukey HSD, FWER=0.05  
+======================================================
+ group1  group2 meandiff p-adj   lower   upper  reject
+------------------------------------------------------
+El Nino La Nina   1.4438 0.0061  0.3445  2.5431   True
+El Nino Neutral   0.2508 0.8636 -0.8929  1.3944  False
+La Nina Neutral   -1.193 0.0042 -2.0694 -0.3167   True
+------------------------------------------------------
+
+=== Meat and poultry ===
+ Multiple Comparison of Means - Tukey HSD, FWER=0.05 
+=====================================================
+ group1  group2 meandiff p-adj   lower  upper  reject
+-----------------------------------------------------
+El Nino La Nina   2.4094 0.0067  0.5557  4.263   True
+El Nino Neutral   2.2009 0.0206  0.2724 4.1294   True
+La Nina Neutral  -0.2085 0.9411 -1.6862 1.2693  False
+-----------------------------------------------------
+
+=== Dairy and eggs ===
+ Multiple Comparison of Means - Tukey HSD, FWER=0.05  
+======================================================
+ group1  group2 meandiff p-adj   lower   upper  reject
+------------------------------------------------------
+El Nino La Nina   1.1954 0.0309  0.0875  2.3033   True
+El Nino Neutral  -0.3785 0.7199 -1.5312  0.7741  False
+La Nina Neutral  -1.5739 0.0001 -2.4572 -0.6907   True
+------------------------------------------------------
+
+=== Grains and pantry ===
+ Multiple Comparison of Means - Tukey HSD, FWER=0.05  
+======================================================
+ group1  group2 meandiff p-adj   lower   upper  reject
+------------------------------------------------------
+El Nino La Nina   0.8651 0.3996 -0.7085  2.4388  False
+El Nino Neutral  -1.0609 0.2804  -2.698  0.5762  False
+La Nina Neutral   -1.926  0.001 -3.1805 -0.6715   True
+------------------------------------------------------
+
+=== Fruit and vegetables ===
+ Multiple Comparison of Means - Tukey HSD, FWER=0.05 
+=====================================================
+ group1  group2 meandiff p-adj   lower  upper  reject
+-----------------------------------------------------
+El Nino La Nina   1.3857 0.0825 -0.1351 2.9064  False
+El Nino Neutral   0.1885 0.9576 -1.3936 1.7706  False
+La Nina Neutral  -1.1972 0.0538 -2.4095 0.0151  False
+-----------------------------------------------------
+
+=== Seafood ===
+ Multiple Comparison of Means - Tukey HSD, FWER=0.05  
+======================================================
+ group1  group2 meandiff p-adj   lower   upper  reject
+------------------------------------------------------
+El Nino La Nina   3.9358 0.0437  0.0877   7.784   True
+El Nino Neutral   6.1108 0.0011  2.1073 10.1142   True
+La Nina Neutral    2.175 0.2188 -0.8928  5.2427  False
+------------------------------------------------------
