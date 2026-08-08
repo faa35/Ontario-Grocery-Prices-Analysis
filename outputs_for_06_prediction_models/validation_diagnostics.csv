@@ -1,6 +1,6 @@
 feature_set,category,best model,train_r2,valid_r2,gap,beat the mean on validation
 External only,Overall basket,PCA(5) + Linear,0.27732098335333133,0.3317739248003484,-0.05445294144701707,True
-External only,Meat and poultry,Random forest (d=5),0.8947555783121044,0.133732812722974,0.7610227655891304,True
+External only,Meat and poultry,Random forest (d=5),0.8947555783121044,0.13373281272297421,0.7610227655891302,True
 External only,Dairy and eggs,Neural net,0.9946719164831306,-0.007784330849306631,1.0024562473324372,False
 External only,Grains and pantry,PCA(5) + Linear,0.23848578422735867,0.12120663719014801,0.11727914703721065,True
 External only,Fruit and vegetables,PCA(10) + Linear,0.25599810697915626,0.35794765516208893,-0.10194954818293267,True
