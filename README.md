@@ -6,7 +6,9 @@ uncertainty affect monthly Ontario grocery prices?**
 
 Two Statistics Canada retail-price tables are reconciled into a single 31-year
 Ontario price series, split into five product categories, and then predicted
-six months ahead from fifteen economic, climate and geopolitical variables.
+six months ahead from fifteen economic, climate and geopolitical variables
+(fourteen for the overall basket and seafood, which have no regional drought
+composite).
 
 ## Requirements
 
@@ -23,12 +25,12 @@ later step reads what the earlier ones produced.
 
 | # | file | what it does | network |
 |---|---|---|---|
-| 1 | `grocery_product_overlap_validation.ipynb` | Decides **which** products can be compared across the two StatCan tables. Tests 38 candidate matches over the 2017–2022 overlap and marks each Merge / Do not merge. | no |
-| 2 | `grocery_price_merge.ipynb` | Actually combines them. Growth-splices 25 products back to 1995 and builds the overall basket index plus five category indices. | optional* |
+| 1 | `01_grocery_product_overlap_validation.ipynb` | Decides **which** products can be compared across the two StatCan tables. Tests 38 candidate matches over the 2017–2022 overlap and marks each Merge / Do not merge. | no |
+| 2 | `02_grocery_price_merge.ipynb` | Actually combines them. Growth-splices 25 products back to 1995 and builds the overall basket index plus five category indices. | optional* |
 | 3 | `03_download_predictors.py` | Downloads the eight predictor sources into `data_raw/`. | **yes** |
-| 4 | `predictor_cleaning_and_merge.ipynb` | Cleans every predictor to monthly, applies the transformations, joins everything into `model_table.csv`. | no |
-| 5 | `statistical_analysis.ipynb` | Inference: which relationships are real. Regression, ANOVA, Bonferroni, robustness checks. | no |
-| 6 | `prediction_models.ipynb` | Prediction: 18 model configurations per category, validated and tested. | no |
+| 4 | `04_predictor_cleaning_and_merge.ipynb` | Cleans every predictor to monthly, applies the transformations, joins everything into `final_table_for_modeling.csv`. | no |
+| 5 | `05_statistical_analysis.ipynb` | Inference: which relationships are real. Regression, ANOVA, Bonferroni, robustness checks. | no |
+| 6 | `06_prediction_models.ipynb` | Prediction: 18 model configurations per category, validated and tested. | no |
 
 \* step 2's final section fetches official CPI to cross-check the basket; it is
 wrapped in a try/except and skipping it changes nothing else.
@@ -92,12 +94,12 @@ California/Wisconsin/Iowa for dairy. Seafood gets none — canned salmon has no
 crop supply chain.
 
 **Two feature sets are run and compared.** *External only* gives the models
-the 15 economic, climate and geopolitical variables and nothing else.
+the economic, climate and geopolitical variables and nothing else.
 *External + own history* adds the category's own inflation from 6, 9 and 12
 months earlier — what a realistic forecaster would actually have. The
 external-only score measures what outside conditions explain on their own; the
-gap between the two measures how much is inflation's own momentum. Neither
-number means much without the other.
+gap between the two measures the extra predictive information carried by the
+category's own past inflation. Neither number means much without the other.
 
 **Splits respect time order and are never shuffled**: train 1997–2015,
 validation 2016–2022, test 2023–2026. Three splits rather than two, because
@@ -118,18 +120,29 @@ decided on validation, before the test set is touched.
 
 ## Findings
 
-**Inference** (`outputs_analysis/`): 32 of 88 pairwise tests survive a
-Bonferroni correction, against 4.4 expected by chance. Diesel prices and ENSO
-are the most consistent signals, significant for five and four of six
+**Inference** (`outputs_for_05_statistical_analysis/`): 32 of 88 pairwise tests
+survive a Bonferroni correction, against 4.4 expected by chance. Diesel prices
+and ENSO are the most consistent signals, significant for five and four of six
 categories. Toronto's own weather is significant nowhere — grocery prices in
 Ontario are set by continental supply conditions, not local weather.
 
-The ENSO ANOVA rejects equal means for all six categories on the full data, but
-**does not survive** the robustness check on non-overlapping observations (0–1
-of 11 samples significant). Durbin–Watson statistics of 0.45–0.67 confirm the
-autocorrelation that causes it. The ENSO result should be read as suggestive.
+**The regressions use Newey–West (HAC) standard errors.** A year-over-year
+change is the sum of twelve consecutive monthly changes, so neighbouring
+observations are built from windows overlapping in eleven of their twelve
+increments. Durbin–Watson statistics of 0.45–0.67 confirm the resulting
+autocorrelation, which makes ordinary standard errors far too small. Correcting
+them roughly **halves** the number of significant coefficients, from 38 to 19
+(8 under Bonferroni) — the honest count. The pairwise `linregress` screening in
+section 1 has no equivalent correction available and carries the same optimism
+uncorrected.
 
-**Prediction** (`outputs_models/`), test R² on the untouched 2023–2026 period.
+The ENSO ANOVA rejects equal means for all six categories on the full data, but
+**does not survive** the robustness check on annually spaced observations (0–1
+of 11 samples significant). Levene's test also rejects equal variance for every
+category, so that ANOVA assumption is genuinely violated rather than borderline.
+The ENSO result should be read as suggestive, not established.
+
+**Prediction** (`outputs_for_06_prediction_models/`), test R² on the untouched 2023–2026 period.
 A positive R² means the model performs better than a constant prediction equal
 to the test-set mean.
 
@@ -191,11 +204,11 @@ worse — and for grains it had the wrong sign. Reported as it came out.
 
 ## Outputs
 
-- `outputs_38_products/` — cross-table validation results and per-product figures
-- `outputs_merged/` — merged prices (long and wide), basket and category indices, scale factors, seam checks, flagged readings
-- `outputs_model/` — `model_table.csv` (366 months × 24 columns) and predictor levels
-- `outputs_analysis/` — pairwise tests, OLS summaries and coefficients, ANOVA, Tukey, robustness, regional drought
-- `outputs_models/` — validation scores for all 18 configurations, test results, permutation importances
+- `outputs_for_01_grocery_product_overlap_validation/` — cross-table validation results and per-product figures
+- `outputs_for_02_grocery_price_merge/` — merged prices (long and wide), basket and category indices, scale factors, seam checks, flagged readings
+- `outputs_for_04_predictor_cleaning_and_merge/` — `final_table_for_modeling.csv` (366 months × 24 columns) and predictor levels
+- `outputs_for_05_statistical_analysis/` — pairwise tests, OLS summaries and coefficients, ANOVA, Tukey, robustness, regional drought
+- `outputs_for_06_prediction_models/` — validation scores for all 18 configurations, test results, permutation importances
 
 ## Limitations
 

@@ -1,11 +1,4 @@
 """
-03_download_predictors.py -- fetch the predictor variables for the project.
-
-The two StatCan grocery-price tables are NOT downloaded here: they are already
-in the repository (`18100002-eng (1)/` and `18100245-eng/`), because the
-earlier notebooks read them directly.  This script only fetches the X
-variables, organised in the three themes.
-
     ECONOMIC
       fuel   Ontario fuel price survey (weekly; diesel + regular unleaded)
       fx     CAD/USD exchange rate, FRED DEXCAUS (daily)
@@ -21,14 +14,7 @@ variables, organised in the three themes.
       gpr    Iacoviello Geopolitical Risk index (GPR, GPRC_CAN)
       epu    Canada Economic Policy Uncertainty index
 
-Note on EPU: policyuncertainty.com publishes it as an Excel file whose layout
-changes from time to time.  FRED mirrors the identical series as CANEPUINDXM
-in a stable two-column CSV, so that is used instead.
 
-Usage:
-    python 03_download_predictors.py            # download whatever is missing
-    python 03_download_predictors.py --force    # re-download everything
-    python 03_download_predictors.py fuel mei   # only the named sources
 """
 import json
 import re
@@ -41,8 +27,8 @@ import requests
 RAW = Path('data_raw')
 HEADERS = {'User-Agent': 'Mozilla/5.0 (CMPT 353 course project)'}
 TIMEOUT = 180
-RETRIES = 4          # public data APIs time out fairly often
-BACKOFF = 5          # seconds, doubled after each failed attempt
+RETRIES = 4          
+BACKOFF = 5          
 
 WDS = 'https://www150.statcan.gc.ca/t1/wds/rest'
 CPI_PID = 18100004
@@ -50,17 +36,16 @@ CPI_GEO = 'Ontario'
 CPI_PRODUCTS = ['Energy', 'All-items excluding food and energy']
 
 TORONTO = {'latitude': 43.6532, 'longitude': -79.3832}
-# The grocery series starts 1995-01, so weather from 1990 gives plenty of
-# history for computing the monthly climatology the anomalies are measured
-# against.
+
+
+
 POWER_CHUNKS = [('19900101', '19991231'), ('20000101', '20091231'),
                 ('20100101', '20191231'), ('20200101', '20260731')]
 
 
 def with_retries(call, what):
-    """Run a request, retrying on network errors with a growing delay.
-    Several of these servers (FRED and NASA POWER especially) drop or time
-    out connections intermittently, so a single failure means very little."""
+
+
     delay = BACKOFF
     for attempt in range(1, RETRIES + 1):
         try:
@@ -99,8 +84,8 @@ def save(path, content):
 
 # ---------------------------------------------------------------- economic --
 def download_fuel():
-    """Ontario fuel price survey.  The CKAN datastore dump is tried first;
-    if that endpoint is unavailable, the resource's own URL is used."""
+
+
     resource = 'e7be0af0-5021-4936-95af-b3c7aef18633'
     try:
         resp = fetch(f'https://data.ontario.ca/datastore/dump/{resource}?bom=True')
@@ -144,18 +129,8 @@ def statcan_series(pid, dimension_index, member_name, fname, latest_n=600):
 
 
 def download_fx():
-    """CAD per USD, monthly average.
 
-    The exchange rate has the same structural break as the grocery price
-    tables: StatCan 10-10-0009 (Bank of Canada noon spot rate) was
-    discontinued in April 2017 and replaced by 33-10-0163.  Neither covers
-    the whole period on its own, so both are downloaded and joined in the
-    cleaning notebook, after checking they agree on the months they share.
 
-    Other sources were tried first and rejected: FRED was unreachable from
-    this network, and the Bank of Canada's own Valet API only serves 2007
-    onward.  Both StatCan tables carry Bank of Canada figures, so the two
-    halves come from the same underlying measurement."""
     statcan_series(10100009, 1, 'United States dollar, noon spot rate, average',
                    'statcan_fx_usd_old.json')          # 1950-10 to 2017-04
     statcan_series(33100163, 1, 'U.S. dollar, monthly average',
@@ -173,8 +148,8 @@ def resolve_member(members, wanted):
 
 
 def download_cpi():
-    """Pull the two Ontario CPI series from the Web Data Service rather than
-    downloading the whole of table 18-10-0004, which is very large."""
+
+
     meta_resp = post_json(f'{WDS}/getCubeMetadata', [{'productId': CPI_PID}])
     meta = meta_resp.json()[0]
     if meta.get('status') != 'SUCCESS':
@@ -224,8 +199,8 @@ def download_power():
 
 
 def download_pdsi():
-    """NOAA climdiv statewide PDSI.  The file name carries a version and a
-    processing date, so the current one is read from the directory listing."""
+
+
     base = ('https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/'
             'monthly/current/')
     listing = fetch(base).text
@@ -254,7 +229,8 @@ def download_gpr():
 
 
 def download_epu():
-    """Canada Economic Policy Uncertainty index, from the authors' own site."""
+
+
     resp = fetch('https://www.policyuncertainty.com/media/'
                  'Canada_Policy_Uncertainty_Data.xlsx')
     if len(resp.content) < 5000:
